@@ -1,1 +1,1 @@
-有问题欢迎在issues中提问~
+有问题欢迎在[Issues](https://github.com/RLi43/Baxter-Experimental-Guide/issues)中提问~
