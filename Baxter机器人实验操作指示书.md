@@ -15,3 +15,6 @@ Baxter是一款研究型协作机器人，具有两只7自由度机械臂，安�
 [[实验三 Baxter基本控制]]
 
 [[实验四 综合任务开发]]
+# 数据与参考
+## 关节名称
+![关节名称](http://sdk.rethinkrobotics.com/wiki/a/images/b/b0/Joint_description.png)
