@@ -17,6 +17,24 @@ rosrun baxter_examples <examples_name>
  http://sdk.rethinkrobotics.com/wiki/Advanced_Understanding
 ### 工具学习
  http://sdk.rethinkrobotics.com/wiki/Tools
+## 交互式控制
+``` 
+cd ros_ws
+./baxter.sh
+python
+>>>
+```
+交互式编程为控制者提供了快捷实时控制机器人的方式。在python环境中新建一个节点，即可发布/接收消息，进而通知/了解正在运行的程序。也可以用API直接控制机器人的运动。比如下面的的一段即可读取右手关节角大小：
+```python
+>>>import rospy
+>>>import baxter_interface
+>>>rospy.init_node('hello', anonymous=True)
+>>>rightl = baxter_interface.Limb('right')
+>>>angles = rightl.joint_angles()
+>>>print angles
+```
 ## 控制小任务 
- //这里可以布置一个控制小任务之类之类的
+设计一个舞蹈动作并实现。
+
+提示：需要的手臂姿态可以通过关节角读取确定。
 # 实验结果
