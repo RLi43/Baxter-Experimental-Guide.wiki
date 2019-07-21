@@ -273,7 +273,7 @@ roscpp
 
 然后就可以看到rospack列出了在运行catkin_create_pkg命令时作为参数的依赖包，这些依赖包随后保存在package.xml文件中。
 
-![](<https://github.com/RLi43/Baxter-Experimental-Guide/blob/master/imgs/yw/1561647219117.png?raw=true)
+![](https://github.com/RLi43/Baxter-Experimental-Guide/blob/master/imgs/yw/1561647219117.png?raw=true)
 
 ```
 $ roscd beginner_tutorials
