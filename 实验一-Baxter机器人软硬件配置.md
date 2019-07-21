@@ -112,6 +112,7 @@ $ catkin_make
 # Source baxter.sh script
 $ . baxter.sh
 ```
+在脚本中修改IP地址或主机名。
 ### 检查ROS连接
 这一步，我们会检查Baxter机器人与我们的PC通信是否正常，也是我们用PC去控制Baxter的关键。
 ### 检查PC与ROS Master(Baxter)的连接
@@ -151,12 +152,12 @@ $ rostopic list
 $ rostopic echo /robot/joint_states
 ```
 ### 使能Baxter
-操作Baxter机器人之前，先要使能机器人。在`baxter_tools SDK`工具包中，提供了`enable/disable/rest/stop`机器人的API。时能激起人的代码如下：
+操作Baxter机器人之前，先要使能机器人。在`baxter_tools SDK`工具包中，提供了`enable/disable/rest/stop`机器人的API。使能机器人的代码如下：
 ```
 $ rosrun baxter_tools enable_robot.py -e
 ```
 ### 运行一个示例程序
-Rethink Robotics官方给我们提供了很多示例程序，大多是提供了Python与C++的调用接口，我们来运行`joint_velocity_wobbler.py`看看效果，更多关于这个实力的信息，可以查看Joint Velocity Wobbler Example Page。
+Rethink Robotics官方给我们提供了很多示例程序，大多是提供了Python与C++的调用接口，我们来运行`joint_velocity_wobbler.py`看看效果，更多关于这个实例的信息，可以查看[Joint Velocity Wobbler Example Page](http://sdk.rethinkrobotics.com/wiki/Wobbler_Example)。
 ```
 $ rosrun baxter_examples joint_velocity_wobbler.py
 ```
@@ -204,8 +205,10 @@ wave_2 = {'right_s0': -0.395, 'right_s1': -0.202, 'right_e0': 1.831, 'right_e1':
 for _move in range(3):
 limb.move_to_joint_positions(wave_1)
 limb.move_to_joint_positions(wave_2)
-# quit
-quit()
+```
+添加执行权限：
+```
+chmod +x hello_baxter.py
 ```
 最后在Terminal中运行编辑好的python程序：
 ```
@@ -215,13 +218,67 @@ $ python hello_baxter.py
 
 ## 仿真平台环境配置
 
-安装完成后，每次运行
+Baxter支持Gazebo仿真平台，详细的话题信息可以参见[官方wiki](http://sdk.rethinkrobotics.com/wiki/Simulator_Architecture)。这里介绍Gazebo的安装方法。
+
+### 依赖安装
+
 ```
-$ cd ros_ws
+$ sudo apt-get install gazebo2 ros-indigo-qt-build ros-indigo-driver-common ros-indigo-gazebo-ros-control ros-indigo-gazebo-ros-pkgs ros-indigo-ros-control ros-indigo- control-toolbox ros-indigo-realtime-tools ros-indigo-ros-controllers ros-indigo-xacro python-wstool ros-indigo-tf-conversions ros-indigo-kdl-parser
+```
+### 模拟器安装
+下载
+```
+$ cd ~/ros_ws/src
+$ wstool init .
+$ wstool merge https://raw.githubusercontent.com/RethinkRobotics/baxter_simulator/master/baxter_simulator.rosinstall
+$ wstool update
+```
+编译
+```
+$ source /opt/ros/indigo/setup.bash
+$ cd ~/ros_ws
+$ catkin_make
+$ catkin_make install 
+$ cp src/baxter/baxter.sh . 
+```
+注意应该修改新的`baxter.sh`中的IP地址
+
+### 之前存在的一个BUG
+
+早期的Baxter/Gazebo的版本升级导致了一些文件的路径不匹配产生了一些问题。如果你是按照本文安装最新版的应该不会遇到这个问题。关于这个问题的讨论见[链接](http://answers.ros.org/question/199401/problem-with-indigo-and-gazebo-22/%3E)
+
+### 启动
+
+在启动时添加`sim`选项即可进入仿真环境
+```
 $ ./baxter.sh sim 
 ```
 即可进入仿真环境
+
+使用gazebo显示机器人世界
+```
+roslaunch baxter_gazebo baxter_world.launch
+```
 ![](https://raw.githubusercontent.com/RLi43/Baxter-Experimental-Guide/master/imgs/yh/10.png)
+
+官网提示要看到以下代码就认为初始化完成：
+```
+[ INFO] [1400513321.531488283, 34.216000000]: Simulator is loaded and started successfully
+[ INFO] [1400513321.535040726, 34.219000000]: Robot is disabled
+[ INFO] [1400513321.535125386, 34.220000000]: Gravity compensation was turned off
+```
+但是实际上输出的信息非常多，很容易淹没了。大概的判断就是全部界面（一个Gazebo窗口，一个控制器（就是手臂上的那个）的模拟器）都出来了，语句停止在
+```
+[ INFO] [1541658565.449163942, 595.950000000]: left_joint_position_controller was started and left_joint_velocity_controller and left_joint_effort_controller were stopped succesfully
+```
+应该就可以了。
+
+然后**再**打开一个终端，进入仿真环境，就可以像实际使用一样来操控仿真的机器人了。
+```
+rosrun baxter_tools enable_robot.py -e #使能机器人
+```
+
+在仿真环境中，ROS Master是本机的地址。
 
 仿真不依赖于机器人实体，可以在实验室之外对想法进行验证。比如，可以自己设置仿真环境，加入桌子，棋子等元素（而不必真实地去购置这些器件）。另外，仿真也方便了一些重复性的实验，无需人的干预，即可自动完成。
 
