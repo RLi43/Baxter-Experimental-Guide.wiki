@@ -1,6 +1,9 @@
 # 实验目的
 1. 了解Baxter的API，并控制Baxter
 # 实验要求
+1. 实验前了解实验指导书中的相关内容
+2. 实验前做好实验计划，做好前期准备，能按实验指导书完成相应内容，并进行适当探索。
+3. 注意实验安全
 # 实验内容
 ## Baxter SDK API
 [Baxter SDK API](http://api.rethinkrobotics.com/)包括Python API和Baxter上已安装的ROS消息和服务。这是很重要的参考内容。
@@ -38,3 +41,4 @@ python
 
 提示：需要的手臂姿态可以通过关节角读取确定。
 # 实验结果
+1. 了解Baxter的API，成功控制Baxter实现基本运动，为综合任务开发做好技术准备
