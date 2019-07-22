@@ -1,70 +1,69 @@
-= 实验目的 =
-# 了解基本的ROS概念
-# 了解如何写并编译基于ROS的程序
-# 了解基本的Linux操作
-= 实验要求 = 
+# 实验目的
+1. 了解基本的ROS概念
+2. 了解如何写并编译基于ROS的程序
+3. 了解基本的Linux操作
+# 实验要求 
 阅读并掌握实验内容。
-= 实验内容 =
+# 实验内容 
 
-
-建议过一遍[http://wiki.ros.org/cn/ROS/Tutorials 官方的教程]，或者[https://www.shiyanlou.com/courses/854 实验楼]的教程。也可以在[[ROS教程（上）]] [[ROS教程（下）]]找到一些参考
+建议过一遍[官方的教程](http://wiki.ros.org/cn/ROS/Tutorials)，或者[实验楼](https://www.shiyanlou.com/courses/854)的教程。也可以在[[ROS教程（上）]] [[ROS教程（下）]]找到一些参考
 
 ROS支持C++／Python编写代码。节点的意义就是跨平台的通讯，所以即使Baxter API是Python的，用C++写节点（不是控制Baxter的）也完全OK。
-== 使用 ==
+## 使用 
 
-=== 工作空间 ===
+### 工作空间 
 
-* <code>src</code>里面放源文件，一般都在这里写东西，其他的都不动
-* <code>build</code>里面是编译出来的内容
-* <code>install</code>是安装内容
-=== 编译 ===
-<code>catkin_make</code>约等于编译，<code>catkin_make install</code>约等于生成执行。都在工作空间的根目录操作。
+* `src`里面放源文件，一般都在这里写东西，其他的都不动
+* `build`里面是编译出来的内容
+* `install`是安装内容
+### 编译 
+`catkin_make`约等于编译，`catkin_make install`约等于生成执行。都在工作空间的根目录操作。
 
-C++文件需要编译链接；Python不需要，但写完后记得添加执行权限<code>chmod +x xxx.py</code>。另外注意python文件中不能包含非ASCII字符（或者在头部加<code># -*- coding:utf-8 -*-</code>）。
+C++文件需要编译链接；Python不需要，但写完后记得添加执行权限`chmod +x xxx.py`。另外注意python文件中不能包含非ASCII字符（或者在头部加`# -*- coding:utf-8 -*-`）。
 
-=== 常用的一些命令 ===
-所有的命令基本上都可以用在其后加上 <code>--help</code> 查看帮助
+### 常用的一些命令 
+所有的命令基本上都可以用在其后加上 `--help` 查看帮助
 * rospack 程序包查看
 * roscd 到程序包目录
-* rosrun 运行程序包里的程序 <code>rosrun <package_name> <XXX.py></code>
-* roslaunch 运行多个节点 <code>roslaunch <package_name> <XXX.py></code> 需要.launch文件配置 详见官方教程
+* rosrun 运行程序包里的程序 `rosrun <package_name> <XXX.py>`
+* roslaunch 运行多个节点 `roslaunch <package_name> <XXX.py>` 需要.launch文件配置 详见官方教程
 * rosbak 备份。详见官方教程。
 
-=== 程序包 ===
+### 程序包 
 使用ROS运行一个程序应该指定其所在的程序包，即
 
-<code>rosrun package_name program_name</code>
+`rosrun package_name program_name`
 
 各个程序包需要注册之后才能被索引到。
 
 自动生成一个程序包
-<code>catkin_create_pkg <package_name> <package_depend1> <package_depend2></code>
-这条命令相当于自动生成了一个<code><package_name></code>文件夹，里面包含<code>CMakelist.txt</code>和<code>packages.xml</code>。
-*<code><package_name></code>
-** <code>CMakelist.txt</code> 是编译相关的配置
-** <code>packages.xml</code> 是程序包依赖相关的内容 
+`catkin_create_pkg <package_name> <package_depend1> <package_depend2>`
+这条命令相当于自动生成了一个`<package_name>`文件夹，里面包含`CMakelist.txt`和`packages.xml`。
+*`<package_name>`
+** `CMakelist.txt` 是编译相关的配置
+** `packages.xml` 是程序包依赖相关的内容 
 这两个文件相关的配置可以在官网学习。
 
-== ROS架构 ==
-ROS为各种服务提供通用的通信架构，将工程分为若干节点，通过话题进行消息的通信。所有节点必须先主节点<code>roscore</code>注册。
+## ROS架构 
+ROS为各种服务提供通用的通信架构，将工程分为若干节点，通过话题进行消息的通信。所有节点必须先主节点`roscore`注册。
 
-建立一个<code>chat</code>话题，节点<code>chatter</code>在这个话题上发布（publish）消息，节点<code>listenner</code>订阅（subscribe）了这个话题，它就可以收到所有这个话题上发布的内容。
+建立一个`chat`话题，节点`chatter`在这个话题上发布（publish）消息，节点`listenner`订阅（subscribe）了这个话题，它就可以收到所有这个话题上发布的内容。
 
 * rosnode
-** list 显示当前节点
+  * list 显示当前节点
 * rostopic
-** list
-** type <name>
-** pub
+  * list
+  * type <name>
+  * pub
 * rosmsg 
-** show XXX 显示消息信息
+  * show XXX 显示消息信息
 * rossrv
-* rosparam 参数服务器，可以获取/修改<code>get/set</code>参数，通常在.launch文件中定义
+* rosparam 参数服务器，可以获取/修改`get/set`参数，通常在.launch文件中定义
 
-=== 消息 ===
-==== 基本消息类型 ====
+### 消息 
+#### 基本消息类型 
 ros提供了一些基本的消息类型，
-<pre>
+```
 int8, int16, int32, int64 (plus uint*)
 float32, float64
 string
@@ -72,71 +71,71 @@ time, duration
 other msg files
 variable-length array[] and fixed-length array[C]
 Header，它含有时间戳和坐标系信息。
-</pre>
-==== 创建消息 ====
-也可以自定义自己的消息类型<code>WORKSPACE/src/YOUR_PACKAGE/msg/MSG_NAME.msg</code>。格式如：
-<pre>
+```
+#### 创建消息
+也可以自定义自己的消息类型`WORKSPACE/src/YOUR_PACKAGE/msg/MSG_NAME.msg`。格式如：
+```
 float32 height
 string name 
-</pre>
+```
 
 安装这一消息：
 
-1. <code>package.xml</code>中增加依赖
+1. `package.xml`中增加依赖
 
-<nowiki>
+```
 <build_depend>message_generation</build_depend>
 
 <exec_depend>message_runtime</exec_depend>
 
 <!--在format2中应该使用exec而不是run，官方教程有错-->
-</nowiki>
+```
 
-2. 在<code>CMakelist.txt</code>中
+2. 在`CMakelist.txt`中
 
 2.1 增加生成消息服务的依赖
-<pre>
+```
 find_package(catkin REQUIRED COMPONENTS roscpp rospy std_msgs message_generation)
-</pre>
+```
 
 2.2 增加运行依赖
 
-<pre>
+```
 catkin_package(
   ...
   CATKIN_DEPENDS message_runtime ...
   ...)
-</pre>
+```
 
 2.3 声明消息类型
 
-<pre>
+```
 add_message_files(
    FILES
    Message1.msg
    Message2.msg
  )
-</pre>
+```
 
 2.4 生成消息 
 
-<code> generate_messages()</code>加在<code>catkin_package</code>之前
+` generate_messages()`加在`catkin_package`之前
 
-=== 服务 ===
+### 服务
 服务需要自己定义类型，就是要指明传入的消息类型和传出的消息类型。格式如：
-<pre>
+```
 float32 height
 string name
 ---
-bool ok</pre>
-== 代码示例 ==
+bool ok
+```
+## 代码示例
 
-'''本wiki文档在GitHub上渲染有一些乱码 请查看[http://wiki.ros.org/cn/ROS/Tutorials 教程]的11-16节'''
-=== 消息的订阅和发布 ===
-==== 发布 ====
-===== Python =====
+### 消息的订阅和发布
+#### 发布
+##### Python
 
- <nowiki>
+```python
 #!/usr/bin/env python #所有ROS node都需要这个声明 保证作为Python程序执行 
 # -*- coding:utf-8 -*
 
@@ -144,29 +143,30 @@ import rospy	#使用Python写ros节点必须调用
 from std_msgs.msg import String	#std_msg里有输出显示需要的string类型
 def talker():
     # 定义接口 即消息类型为String，主题为chatter 队列数量在hydro版本里
-    pub = rospy.Publisher('chatter', String, queue_size=10)
+    pub # rospy.Publisher('chatter', String, queue_size#10)
     # 节点声明 必须声明，不然无法与ROS Master交流
-    # anonymous 节点名字='talker'+随机数字
-    rospy.init_node('talker', anonymous=True)
+    # anonymous 节点名字#'talker'+随机数字
+    rospy.init_node('talker', anonymous#True)
     # 循环频率 只要处理速度没有超过0.1s就能保证这个运行频率
-    rate = rospy.Rate(10) # 10hz
+    rate # rospy.Rate(10) # 10hz
     while not rospy.is_shutdown():	#检查是否退出
-        hello_str = "hello world %s" % rospy.get_time()
+        hello_str # "hello world %s" % rospy.get_time()
         rospy.loginfo(hello_str)	#loginfo会1.显示在屏幕上
         #2.写在这个node的log file里 3.写在rosout里，对debug很有用
         pub.publish(hello_str)	#在主题上发布消息
         rate.sleep()	#直到下一个循环时间开始
     # 以上是一个很典型的rospy结构
 
-if __name__ == '__main__':
+if __name__ '__main__':
     try:
         talker()
     except rospy.ROSInterruptException:
         # 意外/Ctrl+C 退出 会有来自sleep()的异常
-        pass</nowiki>
+        pass
+```
 
-===== C++ =====
-<pre>
+##### C++
+```c++
 #include "ros/ros.h"
 #include "std_msgs/String.h"
 
@@ -213,7 +213,7 @@ int main(int argc, char **argv)
    * than we can send them, the number here specifies how many messages to
    * buffer up before throwing some away.
    */
-  ros::Publisher chatter_pub = n.advertise<std_msgs::String>("chatter", 1000);
+  ros::Publisher chatter_pub # n.advertise<std_msgs::String>("chatter", 1000);
 
   ros::Rate loop_rate(10);
 
@@ -221,7 +221,7 @@ int main(int argc, char **argv)
    * A count of how many messages we have sent. This is used to create
    * a unique string for each message.
    */
-  int count = 0;
+  int count # 0;
   while (ros::ok())//1.Ctrl+C 2.被同名节点踢出ROS网络 3.ros::shutdown() 4.节点中所有NodeHandles都被销毁 ： 会使ok()返回false
   {
     /**
@@ -231,7 +231,7 @@ int main(int argc, char **argv)
 
     std::stringstream ss;
     ss << "hello world " << count;
-    msg.data = ss.str();
+    msg.data # ss.str();
 
     ROS_INFO("%s", msg.data.c_str());
 
@@ -250,10 +250,10 @@ int main(int argc, char **argv)
   }
   return 0;
 }
-</pre>
-==== 订阅 ====
-===== Python =====
-<pre>
+```
+#### 订阅
+##### Python
+```python
 #!/usr/bin/env python
 # -*- coding:utf-8 -*
 import rospy
@@ -266,21 +266,21 @@ def listener():
 
     # In ROS, nodes are uniquely named. If two nodes with the same
     # name are launched, the previous one is kicked off. The
-    # anonymous=True flag means that rospy will choose a unique
+    # anonymous#True flag means that rospy will choose a unique
     # name for our 'listener' node so that multiple listeners can
     # run simultaneously.
-    rospy.init_node('listener', anonymous=True)
+    rospy.init_node('listener', anonymous#True)
 
     rospy.Subscriber("chatter", String, callback)
 
     # spin() simply keeps python from exiting until this node is stopped 而且它拥有自己的线程，不受回调函数影响
     rospy.spin()
 
-if __name__ == '__main__':
+if __name__ '__main__':
     listener()
-</pre>
-===== C++ =====
-<pre>
+```
+##### C++
+```c++
 #include "ros/ros.h"
 #include "std_msgs/String.h"
 
@@ -309,7 +309,7 @@ int main(int argc, char **argv)
    * is the number of messages that will be buffered up before beginning to throw
    * away the oldest ones.
    */
-  ros::Subscriber sub = n.subscribe("chatter", 1000, chatterCallback);//当这个话题有发布内容时就会调用chatterCallback函数
+  ros::Subscriber sub # n.subscribe("chatter", 1000, chatterCallback);//当这个话题有发布内容时就会调用chatterCallback函数
     //ros::Subscriber 被销毁时会自动退订话题
 
   /**
@@ -321,10 +321,10 @@ int main(int argc, char **argv)
 
   return 0;
 }
-</pre>
-====== C++编译依赖 ======
-# 在<code>CMakeLists.txt</code>中加入依赖
-<pre>
+```
+###### C++编译依赖
+* 在`CMakeLists.txt`中加入依赖
+```
 include_directories(include ${catkin_INCLUDE_DIRS})
 
 add_executable(talker src/talker.cpp)
@@ -332,48 +332,48 @@ target_link_libraries(talker ${catkin_LIBRARIES})
 
 add_executable(listener src/listener.cpp)
 target_link_libraries(listener ${catkin_LIBRARIES})
-</pre>
+```
 
-# 在可执行文件<code>WS/devel/lib/<package name>/<file name></code>中加入对消息文件的依赖
+* 在可执行文件`WS/devel/lib/<package name>/<file name>`中加入对消息文件的依赖
 
-<pre>add_dependencies(talker beginner_tutorials_generate_messages_cpp)</pre>
+```add_dependencies(talker beginner_tutorials_generate_messages_cpp)```
 
-# 编译
+* 编译
 
-<code>catkin_make</code>
+`catkin_make`
 
-=== 服务的服务器和客户端 ===
-==== 服务器 ====
-===== Python =====
-<pre>
+### 服务的服务器和客户端
+#### 服务器
+##### Python
+```python
 #!/usr/bin/env python
 
 from beginner_tutorials.srv import *
 import rospy
 
 def handle_add_two_ints(req):
-    print "Returning [%s + %s = %s]"%(req.a, req.b, (req.a + req.b))
+    print "Returning [%s + %s # %s]"%(req.a, req.b, (req.a + req.b))
     return AddTwoIntsResponse(req.a + req.b)
 
 def add_two_ints_server():
     rospy.init_node('add_two_ints_server')
-    s = rospy.Service('add_two_ints', AddTwoInts, handle_add_two_ints) #声明一个服务，其名字为'add_two_ints'，其服务类型为AddTwoInts，所有请求都被送到handle_add_two_ints这个函数
+    s # rospy.Service('add_two_ints', AddTwoInts, handle_add_two_ints) #声明一个服务，其名字为'add_two_ints'，其服务类型为AddTwoInts，所有请求都被送到handle_add_two_ints这个函数
     print "Ready to add two ints."
     rospy.spin()#spin函数保持服务在运行中，直到被结束
 
-if __name__ == "__main__":
+if __name__ "__main__":
     add_two_ints_server()
-</pre>
-===== C++ =====
-<pre>
+```
+##### C++
+```c++
 #include "ros/ros.h"
 #include "beginner_tutorials/AddTwoInts.h"
 
 bool add(beginner_tutorials::AddTwoInts::Request  &req,
          beginner_tutorials::AddTwoInts::Response &res)
 {
-  res.sum = req.a + req.b;
-  ROS_INFO("request: x=%ld, y=%ld", (long int)req.a, (long int)req.b);
+  res.sum # req.a + req.b;
+  ROS_INFO("request: x#%ld, y#%ld", (long int)req.a, (long int)req.b);
   ROS_INFO("sending back response: [%ld]", (long int)res.sum);
   return true;
 }
@@ -383,16 +383,16 @@ int main(int argc, char **argv)
   ros::init(argc, argv, "add_two_ints_server");
   ros::NodeHandle n;
 
-  ros::ServiceServer service = n.advertiseService("add_two_ints", add);
+  ros::ServiceServer service # n.advertiseService("add_two_ints", add);
   ROS_INFO("Ready to add two ints.");
   ros::spin();
 
   return 0;
 }
-</pre>
-==== 客户端 ====
-===== Python =====
-<pre>
+```
+#### 客户端
+##### Python
+```python
 #!/usr/bin/env python
 
 import sys
@@ -402,8 +402,8 @@ from beginner_tutorials.srv import *
 def add_two_ints_client(x, y):
     rospy.wait_for_service('add_two_ints')#客户端不需要新建节点，直接调用服务
     try:	#如果调用失败可能会抛出异常
-        add_two_ints = rospy.ServiceProxy('add_two_ints', AddTwoInts)        # 直接调用函数 服务名，服务类型
-        resp1 = add_two_ints(x, y)
+        add_two_ints # rospy.ServiceProxy('add_two_ints', AddTwoInts)        # 直接调用函数 服务名，服务类型
+        resp1 # add_two_ints(x, y)
         return resp1.sum #AddTwoIntsResponse对象 也就是服务类型定义的下面的数据类型
     except rospy.ServiceException, e:
         print "Service call failed: %s"%e
@@ -411,18 +411,18 @@ def add_two_ints_client(x, y):
 def usage():
     return "%s [x y]"%sys.argv[0]
 
-if __name__ == "__main__":
-    if len(sys.argv) == 3:
-        x = int(sys.argv[1])
-        y = int(sys.argv[2])
+if __name__ "__main__":
+    if len(sys.argv) 3:
+        x # int(sys.argv[1])
+        y # int(sys.argv[2])
     else:
         print usage()
         sys.exit(1)
     print "Requesting %s+%s"%(x, y)
-    print "%s + %s = %s"%(x, y, add_two_ints_client(x, y))
-</pre>
-===== C++ =====
-<pre>
+    print "%s + %s # %s"%(x, y, add_two_ints_client(x, y))
+```
+##### C++
+```c++
 #include "ros/ros.h"
 #include "beginner_tutorials/AddTwoInts.h"
 #include <cstdlib>
@@ -430,17 +430,17 @@ if __name__ == "__main__":
 int main(int argc, char **argv)
 {
   ros::init(argc, argv, "add_two_ints_client");
-  if (argc != 3)
+  if (argc !# 3)
   {
     ROS_INFO("usage: add_two_ints_client X Y");
     return 1;
   }
 
   ros::NodeHandle n;
-  ros::ServiceClient client = n.serviceClient<beginner_tutorials::AddTwoInts>("add_two_ints");
+  ros::ServiceClient client # n.serviceClient<beginner_tutorials::AddTwoInts>("add_two_ints");
   beginner_tutorials::AddTwoInts srv;
-  srv.request.a = atoll(argv[1]);
-  srv.request.b = atoll(argv[2]);
+  srv.request.a # atoll(argv[1]);
+  srv.request.b # atoll(argv[2]);
   if (client.call(srv))//可能会调用失败 call()返回false
   {
     ROS_INFO("Sum: %ld", (long int)srv.response.sum);
@@ -453,11 +453,11 @@ int main(int argc, char **argv)
 
   return 0;
 }
-</pre>
-====== C++编译依赖 ======
-<code>CMakelists.txt</code>增加依赖
+```
+###### C++编译依赖
+`CMakelists.txt`增加依赖
 
-<pre>
+```
 add_executable(add_two_ints_server src/add_two_ints_server.cpp)
 target_link_libraries(add_two_ints_server ${catkin_LIBRARIES})
 add_dependencies(add_two_ints_server beginner_tutorials_gencpp)
@@ -465,14 +465,14 @@ add_dependencies(add_two_ints_server beginner_tutorials_gencpp)
 add_executable(add_two_ints_client src/add_two_ints_client.cpp)
 target_link_libraries(add_two_ints_client ${catkin_LIBRARIES})
 add_dependencies(add_two_ints_client beginner_tutorials_gencpp)
-</pre>
+```
 
 编译 
 
-<code>catkin_make</code>
-== 好用的工具 ==
-=== rqt ===
-rqt包含了很多ROS内容的查询。入门时推荐使用<code>rqt_graph</code>观察节点之间的关系。
+`catkin_make`
+## 好用的工具
+### rqt
+rqt包含了很多ROS内容的查询。入门时推荐使用`rqt_graph`观察节点之间的关系。
 
-= 实验结果 =
+# 实验结果 
 掌握实验目标的要求
