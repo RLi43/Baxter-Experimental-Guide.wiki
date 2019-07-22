@@ -6,7 +6,9 @@
 3. 注意实验安全
 # 实验内容
 ## Baxter SDK API
-[Baxter SDK API](http://api.rethinkrobotics.com/)包括Python API和Baxter上已安装的ROS消息和服务。这是很重要的参考内容。
+[Baxter SDK API](http://api.rethinkrobotics.com/)包括Python API和Baxter上已安装的ROS消息和服务。这是很重要的参考内容。能够执行的操作都可以在参考中找到。
+
+机器人的底层操作往往都已被封装，比起工业机器人，Baxter提供的接口已经称得上很底层了。尽管如此，电机转动角度一类的接口是不会开放给使用者的，一来有PID控制，二来还有机器人自身的机械限制不允许一些看似可行的操作，用户要在其给定的框架下操作。比如想要得到指定的路线，就可以指定足够的路径点数量来使其路径与预期吻合。
 ## Baxter示例学习
 Baxter提供了一些示例程序，可以在连接Baxter主机的环境（即执行```$./baxter.sh```后）中运行示例程序：
 ```unix
