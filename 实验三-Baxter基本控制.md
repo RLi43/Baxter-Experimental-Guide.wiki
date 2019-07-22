@@ -15,13 +15,19 @@ Baxter提供了一些示例程序，可以在连接Baxter主机的环境（即�
 rosrun baxter_examples <examples_name>
 ```
 可以在```ros_ws/src/baxter_examples```文件夹中查看实现示例的源码
+
 在[示例界面](http://sdk.rethinkrobotics.com/wiki/Examples)有详细的指引
-### SDK示例
- http://sdk.rethinkrobotics.com/wiki/Foundations
-### 手臂控制系统
- http://sdk.rethinkrobotics.com/wiki/Advanced_Understanding
+
+运行每一个示例，并阅读示例代码，通过这一步，你将基本了解Baxter的控制。
 ### 工具学习
- http://sdk.rethinkrobotics.com/wiki/Tools
+[Tools-sdk-wiki](http://sdk.rethinkrobotics.com/wiki/Tools)
+Baxter SDK提供了使能，相机，打包三个工具。
+* 使能
+* * 控制机器人启动or关闭
+* 相机
+* * 控制相机的打开/关闭，分辨率，帧率等。详见[Camera Control Tool](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)
+* 打包
+* * 将机器人的状态设为运输模式。略。
 ## 交互式控制
 ``` 
 cd ros_ws
@@ -39,7 +45,9 @@ python
 >>>print angles
 ```
 ## 控制小任务 
-设计一个舞蹈动作并实现。
+通过以上的步骤，相信你对Baxter的控制已经有了足够的了解。
+
+接下来请设计一个舞蹈动作并实现。
 
 提示：需要的手臂姿态可以通过关节角读取确定。
 # 实验结果
