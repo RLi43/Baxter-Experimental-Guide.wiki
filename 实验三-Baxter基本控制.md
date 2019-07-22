@@ -23,11 +23,11 @@ rosrun baxter_examples <examples_name>
 [Tools-sdk-wiki](http://sdk.rethinkrobotics.com/wiki/Tools)
 Baxter SDK提供了使能，相机，打包三个工具。
 * 使能
-* * 控制机器人启动or关闭
+  * 控制机器人启动or关闭
 * 相机
-* * 控制相机的打开/关闭，分辨率，帧率等。详见[Camera Control Tool](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)
+  * 控制相机的打开/关闭，分辨率，帧率等。详见[Camera Control Tool](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)
 * 打包
-* * 将机器人的状态设为运输模式。略。
+  * 将机器人的状态设为运输模式。略。
 ## 交互式控制
 ``` 
 cd ros_ws
@@ -49,6 +49,6 @@ python
 
 接下来请设计一个舞蹈动作并实现。
 
-提示：需要的手臂姿态可以通过关节角读取确定。
+> 提示：需要的手臂姿态可以通过关节角读取确定。
 # 实验结果
 1. 了解Baxter的API，成功控制Baxter实现基本运动，为综合任务开发做好技术准备
