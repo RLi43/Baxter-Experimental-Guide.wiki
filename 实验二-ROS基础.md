@@ -1,14 +1,14 @@
 # 实验目的
 1. 了解基本的ROS概念
-2. 了解如何写并编译基于ROS的程序
+2. 了解如何编写并编译基于ROS的程序
 3. 了解基本的Linux操作
 # 实验要求 
 阅读并掌握实验内容。
 # 实验内容 
 
-建议过一遍[官方的教程](http://wiki.ros.org/cn/ROS/Tutorials)，或者[实验楼](https://www.shiyanlou.com/courses/854)的教程。也可以在[[ROS教程（上）]] [[ROS教程（下）]]找到一些参考
+建议阅读一遍[官方的教程](http://wiki.ros.org/cn/ROS/Tutorials)，或者[实验楼](https://www.shiyanlou.com/courses/854)的教程。也可以在[[ROS教程（上）]] [[ROS教程（下）]]找到一些参考
 
-ROS支持C++／Python编写代码。节点的意义就是跨平台的通讯，所以即使Baxter API是Python的，用C++写节点（不是控制Baxter的）也完全OK。
+ROS支持C++／Python编写代码。节点的意义就是跨平台的通讯，所以即使Baxter API是Python的，用C++写节点（不是控制Baxter的）也完全可以。
 ## 使用 
 
 ### 工作空间 
