@@ -38,7 +38,7 @@ $ rospack find [包名称]
 $ rospack find roscpp
 ```
 
-如果你是在Ubuntu Linux操作系统上通过apt来安装ROS，你应该会准确地看到输出结果：
+如果你是在Ubuntu Linux操作系统上通过apt-get来安装ROS，你应该会准确地看到输出结果：
 
 ```ubuntu
 /opt/ros/indigo/share/roscpp
