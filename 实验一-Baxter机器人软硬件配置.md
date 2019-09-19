@@ -8,7 +8,7 @@
 # 实验内容 
 本次实验内容主要是了解Baxter硬件基础并完成基本环境的配置，为之后的实验打下基础和准备。
 
-Baxter硬件基础主要是了解该机器人的基本设置和出厂配置，而基本环境的配置包括固定的Ubuntu版本安装，ROS平台配置，SDK安装以及仿真平台的配置等！
+Baxter硬件基础主要是了解该机器人的基本设置和出厂配置，而基本环境的配置包括固定的Ubuntu版本安装，ROS平台配置，SDK安装以及仿真平台的配置等。
 ## Baxter硬件设置
 * Baxter 科研版机器人本体
 * 1/2 英寸扳手
@@ -39,7 +39,7 @@ Baxter 机器人在工作时应保留足够的空间以免机械臂碰到障碍�
 安装Ubuntu资源库使得允许“restricted”、“universe”和“multiverse”。可以根据[Repositories/Ubuntu](https://help.ubuntu.com/community/Repositories/Ubuntu)来完成这一步。  
 一般都已经安装好，只需确认安装即可
 
-**2. 建立sorces.list**  
+**2. 建立sources.list**  
 ```
 $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu trusty main" > /etc/apt/sources.list.d/ros-latest.list'
 ```
